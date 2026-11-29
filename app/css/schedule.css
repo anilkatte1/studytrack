@@ -1,0 +1,123 @@
+/* Schedule tab (ScheduleScreen.kt). The header and date strip stay put; only the 24-hour grid scrolls. */
+
+.screen-schedule { display: flex; flex-direction: column; overflow: hidden; }
+.sc-root { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Invisible native date / time picker laid over the pill or title that opens it.
+   16 px text keeps iPad Safari from zooming when it takes focus. */
+.sc-pick {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0; border: 0;
+  opacity: 0; font-size: 16px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+}
+.sc-pick:disabled { cursor: default; }
+
+/* ---- title row: 40 dp tall, 17 dp side padding, 12 dp from the top ---- */
+.sc-head { flex: none; display: flex; align-items: center; height: 40px; margin: 12px 17px 0; }
+.sc-title { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; font-size: 22px; white-space: pre; overflow: hidden; }
+.sc-title b { font-weight: 700; }
+.sc-title span, .sc-title .ic { color: var(--muted); }
+.sc-view-wrap { position: relative; flex: none; }
+.sc-view {
+  width: 88px; height: 33px; border-radius: 17px; background: var(--brand-soft); color: var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; white-space: pre;
+}
+.sc-menu-catch { position: fixed; inset: 0; z-index: 30; }
+.sc-menu {
+  position: absolute; top: 37px; left: 0; z-index: 31; min-width: 112px; padding: 8px 0;
+  background: var(--card); border-radius: 4px; box-shadow: var(--shadow); animation: pop .12s ease-out;
+}
+.sc-menu button { display: block; width: 100%; height: 48px; padding: 0 12px; text-align: left; font-size: 14px; font-weight: 500; }
+.sc-menu button:active { background: color-mix(in srgb, var(--on-bg) 8%, transparent); }
+.sc-add {
+  flex: none; width: 38px; height: 38px; margin-left: 10px; border-radius: 50%; background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---- date strip: 68 dp, starts under the first day column in week view ---- */
+.sc-strip { flex: none; display: flex; height: 68px; margin: 14px 0 4px; padding: 0 6px; }
+.sc-strip.wk { padding-left: 56px; }
+.sc-d {
+  flex: 1; min-width: 0; margin: 0 4px; padding: 8px 0; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; color: var(--muted);
+}
+.sc-d .w { font-size: 12.5px; line-height: 13px; }
+.sc-d .n {
+  width: 34px; height: 34px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 600; color: var(--on-bg);
+}
+.sc-d i { width: 5px; height: 5px; border-radius: 50%; flex: none; }
+.sc-d.has i { background: var(--primary); }
+.sc-d.today { color: var(--primary); }
+.sc-d.wk-today .n { background: var(--primary); color: #fff; }
+.sc-d.on { background: var(--primary); color: #fff; }
+.sc-d.on .n { color: #fff; }
+.sc-d.on.has i { background: #fff; }
+
+/* ---- time grid: 76 dp per hour, 10 dp above the first line ---- */
+.sc-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.sc-grid { display: flex; position: relative; }
+.sc-hours { width: 56px; flex: none; }
+.sc-h { height: 76px; padding-left: 10px; }
+.sc-h > div { display: flex; align-items: flex-end; color: var(--muted); white-space: pre; }
+.sc-h span { font-size: 13px; }
+.sc-h small { font-size: 9px; line-height: 13px; }
+.sc-col {
+  flex: 1; min-width: 0; position: relative; cursor: pointer;
+  /* hour lines (2 device px on the phone = 1 CSS px on a retina iPad) */
+  background-image: repeating-linear-gradient(to bottom, var(--outline) 0 1px, transparent 1px 76px);
+  background-position: 0 10px; background-repeat: no-repeat;
+}
+.sc-col.wk { border-left: 1px solid var(--outline); }
+
+.sc-block {
+  position: absolute; left: 3px; right: 3px; display: flex; overflow: hidden; border-radius: 6px; cursor: pointer;
+  background: color-mix(in oklab, var(--c) 12%, var(--card)); color: var(--c);
+}
+.sc-block:active { filter: brightness(.96); }
+.sc-block > i { width: 4px; flex: none; background: var(--c); }
+.sc-bt { flex: 1; min-width: 0; padding: 4px 8px; display: flex; flex-direction: column; }
+.sc-bt b { display: flex; align-items: center; min-width: 0; font-size: 14px; font-weight: 600; }
+.sc-bt b .ic { margin-right: 2px; }
+.sc-bt b span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-bt b.done span { text-decoration: line-through; }
+.sc-bt small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-bt small.sp { font-weight: 600; }
+
+/* current time: 5 dp dot + 4 px line in the brand colour */
+.sc-now { position: absolute; left: 0; right: 0; height: 12px; pointer-events: none; }
+.sc-now::before { content: ''; position: absolute; left: -5px; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.sc-now::after { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--primary); }
+
+/* ---- add / edit sheet ---- */
+.sc-form { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
+.sc-sheet-title { align-self: center; font-size: 16px; padding: 4px 0 10px; }
+.sc-row { display: flex; align-items: center; }
+.sc-row.tap { cursor: pointer; }
+.sc-row.tap:active { background: color-mix(in srgb, var(--on-bg) 4%, var(--card)); }
+.sc-label { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; }
+.sc-catv { max-width: 200px; font-size: 16px; }
+.sc-any { margin-top: 10px; }
+.sc-any .muted { font-size: 16px; }
+.sc-arrow { color: var(--muted); padding: 0 8px; }
+.sc-pill {
+  position: relative; flex: none; height: 37px; padding: 0 11px; border-radius: 6px;
+  display: inline-flex; align-items: center; background: var(--primary); color: #fff; font-size: 14.5px; white-space: nowrap;
+}
+.sc-pill.dim { background: color-mix(in srgb, var(--primary) 40%, transparent); }
+.sc-pill.never { background: #2E3036; }
+.sc-repeat { display: flex; flex-direction: column; gap: 10px; }
+.sc-days { display: flex; gap: 6px; }
+.sc-days button { flex: 1; min-width: 0; height: 37px; border-radius: 6px; background: var(--track); color: #fff; font-size: 14px; }
+.sc-days button.on { background: var(--primary); }
+.sc-title-field input { height: 56px; border-radius: 4px; }
+.sc-foot { display: flex; align-items: center; padding: 8px 0; }
+.sc-sum { flex: 1; min-width: 0; font-size: 13px; }
+.sc-save { font-size: 15px; font-weight: 500; }
+
+/* category picker dialog */
+.sc-cat .dlg-body button { display: flex; align-items: center; width: 100%; text-align: left; }
+.sc-cat-none { padding: 10px 0; color: var(--muted); font-size: 14px; }
+.sc-cat-s { padding: 10px 0; font-size: 17px; font-weight: 600; }
+.sc-cat-s i { width: 12px; height: 12px; border-radius: 50%; flex: none; margin-right: 10px; }
+.sc-cat-c { padding-top: 8px; padding-bottom: 8px; font-size: 15px; }
+.sc-cat .dlg-body button:active { background: color-mix(in srgb, var(--on-bg) 6%, transparent); }

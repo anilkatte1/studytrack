@@ -1,0 +1,50 @@
+/* Notes tab and note editor (NotesScreen.kt). 1 dp = 1 px. */
+
+.notes-wrap { min-height: 100%; display: flex; flex-direction: column; }
+
+/* Two-column staggered grid: 16 dp sides, 8 dp top, 100 dp bottom, 12 dp spacing. */
+.notes-grid { display: flex; gap: 12px; align-items: flex-start; padding: 8px 16px 100px; flex: 1; }
+.notes-lane { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.note-card { cursor: pointer; overflow: hidden; }
+.note-card:active { background: color-mix(in srgb, var(--on-bg) 5%, var(--card)); }
+.nc-title {
+  font-size: 18px; font-weight: 600; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.nc-body {
+  font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden;
+}
+.nc-date { font-size: 12px; padding-top: 6px; }
+
+/* Empty state: 124 dp FolderOff + "No Notes" 22 sp, both in the track grey, centred in the page. */
+.notes-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--track); font-size: 22px; }
+
+/* ---- editor page: the accent mixed 20 % into the background, over the whole screen ---- */
+.note-page {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--note-accent) 20%, var(--bg));
+  padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+}
+.ne-col { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: var(--col); margin: 0 auto; }
+.ne-bar { display: flex; align-items: center; padding: 24px 8px 0; }
+.ne-del { color: #E0513F; }
+.ne-edited { align-self: flex-end; font-size: 13px; padding: 12px 16px 0 0; }
+.ne-title, .ne-body {
+  display: block; width: 100%; border: 0; outline: none; background: transparent; color: var(--on-bg);
+  font-family: Inter, system-ui, -apple-system, sans-serif; caret-color: var(--note-accent);
+}
+.ne-title { height: 56px; padding: 0 16px; font-size: 22px; }
+.ne-body { flex: 1; min-height: 0; padding: 16px; font-size: 16px; line-height: 1.4; resize: none; }
+.ne-title::placeholder, .ne-body::placeholder { color: var(--muted); }
+
+/* ---- PDF export: print-only copy of the note (NoteExport.pdf: A4, 48 pt margins, 20 pt bold title, 12 pt body) ---- */
+#note-print { display: none; }
+@media print {
+  @page { size: A4; margin: 48pt; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body > :not(#note-print) { display: none !important; }
+  #note-print { display: block; color: #000; font-family: Inter, system-ui, -apple-system, sans-serif; }
+  #note-print h1 { font-size: 20pt; font-weight: 700; margin: 0 0 16pt; overflow-wrap: anywhere; }
+  #note-print .np-body { font-size: 12pt; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
+}

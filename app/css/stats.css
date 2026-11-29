@@ -1,0 +1,102 @@
+/* Stats tab (StatsScreen.kt). The header stays put and the column under it scrolls; the Streaks FAB floats. */
+
+.screen-stats { display: flex; flex-direction: column; overflow: hidden; }
+.st-root, .sk-root { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.st-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.st-col { display: flex; flex-direction: column; padding: 0 16px; }
+
+/* TrackIt: 36 dp period tabs 37 dp under the header, tiles 31 dp below them. */
+.st-seg { flex: none; margin-top: 37px; height: 36px; border-radius: 10px; }
+.st-seg button { font-size: 13px; border-radius: 10px; color: var(--on-bg); }
+.st-seg button.on { color: #fff; }
+.st-tiles-gap { height: 31px; flex: none; }
+
+.st-tiles { display: flex; gap: 10px; margin-bottom: 10px; flex: none; }
+.st-tile { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.st-tile b { font-size: 22px; font-weight: 400; white-space: nowrap; }
+.st-tile span { font-size: 12px; color: var(--muted); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* ---- chart panels ---- */
+.st-chart { flex: none; margin: 12px 0; padding: 18px; }
+.st-ch-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 30px; }
+.st-ch-head h3 { font-size: 16px; font-weight: 500; }
+.st-share {
+  position: absolute; right: 0; display: flex; align-items: center; padding: 6px 10px; border-radius: 10px;
+  background: var(--accent); color: #fff; font-size: 13px;
+}
+.st-share .ic { margin-left: 4px; }
+.st-range { display: flex; align-items: center; padding: 14px 0; }
+.st-range > span { flex: 1; text-align: center; font-size: 14px; }
+
+.st-ins { display: flex; padding-top: 13px; }
+.st-ins > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.st-ins span { font-size: 14px; }
+.st-ins b { font-size: 22px; font-weight: 400; margin-top: 6px; white-space: nowrap; }
+
+/* bar chart: --pw is the plot width (the right-hand 44 dp hold the hour labels) */
+.st-bars { position: relative; --pw: calc(100% - 44px); overflow: visible; }
+.st-gl { position: absolute; left: 0; width: var(--pw); height: 1px; margin-top: -.5px; background: color-mix(in srgb, var(--on-bg) 75%, transparent); }
+.st-gt { position: absolute; left: calc(var(--pw) + 8px); transform: translateY(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.st-bar { position: absolute; bottom: 26px; transform: translateX(-50%); background: var(--accent); border-radius: 3px; }
+.st-bar.thin { border-radius: 0; }
+.st-bt { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--on-bg); white-space: nowrap; line-height: 1.2; }
+.st-bl { position: absolute; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; line-height: 1.2; }
+
+/* hourly heatmap: 4 rows of 6, 8 dp apart */
+.st-heat { display: flex; flex-direction: column; gap: 8px; }
+.st-hrow { display: flex; gap: 8px; }
+.st-hc {
+  flex: 1; min-width: 0; aspect-ratio: 1.4; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.st-hc.picked { box-shadow: inset 0 0 0 2px var(--accent); }
+.st-hc span { font-size: 15px; }
+.st-hc small { font-size: 10px; opacity: .85; white-space: nowrap; }
+.st-hdetail { display: flex; align-items: center; margin-top: 8px; padding: 16px; border-radius: 14px; color: var(--accent); }
+.st-hdetail .grow { display: flex; flex-direction: column; }
+.st-hdetail span { font-size: 15px; }
+.st-hdetail b { font-size: 24px; font-weight: 700; }
+.st-hpeak { display: flex; flex-direction: column; align-items: flex-end; }
+.st-hpeak small { font-size: 12px; opacity: .6; }
+
+/* breakdown donut */
+.st-nodata { text-align: center; color: var(--muted); font-size: 22px; padding: 60px 0; }
+.st-donut { width: 100%; aspect-ratio: 1; padding: 16px; }
+.st-donut-in { position: relative; width: 100%; height: 100%; }
+.st-donut-in svg { position: absolute; inset: 0; display: block; }
+.st-dl { position: absolute; transform: translate(-50%, -50%); color: #fff; font-size: 13px; white-space: nowrap; }
+.st-leg { display: flex; align-items: center; padding: 6px 8px; font-size: 16px; }
+.st-leg i { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+.st-leg .grow { padding-left: 12px; }
+.st-div { height: 1px; background: var(--on-bg); margin: 6px 8px; }
+.st-total { text-align: right; padding: 0 8px; font-size: 16px; }
+
+.st-fab {
+  position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);
+}
+.st-fab:active { filter: brightness(.92); }
+
+/* ---- streaks ---- */
+.sk-bar { display: flex; align-items: center; padding: 8px; flex: none; }
+.sk-bar h1 { font-size: 26px; font-weight: 400; padding-left: 16px; }
+.sk-years { display: flex; align-items: center; justify-content: space-evenly; padding: 12px 0; flex: none; }
+.sk-years button { font-size: 22px; padding: 4px 8px; }
+.sk-years b { font-size: 32px; font-weight: 700; }
+.sk-total { display: flex; flex-direction: column; align-items: center; flex: none; }
+.sk-total span { font-size: 14px; }
+.sk-total b { font-size: 22px; font-weight: 400; }
+.sk-opts { display: flex; align-items: center; padding: 12px 24px; flex: none; }
+.sk-opts > .muted { padding-right: 12px; }
+.sk-key { display: flex; flex-direction: column; align-items: center; margin-left: 6px; }
+.sk-key i { width: 26px; height: 26px; border-radius: 4px; }
+.sk-key small { font-size: 9px; }
+.sk-head { display: flex; padding: 0 16px 0 64px; flex: none; }
+.sk-head span { flex: 1; text-align: center; color: var(--muted); font-size: 14px; }
+.sk-list { flex: 1; min-height: 0; overflow-y: auto; padding-right: 16px; -webkit-overflow-scrolling: touch; }
+.sk-row { display: flex; align-items: center; padding: 3px 0; }
+.sk-m { width: 64px; flex: none; padding-left: 16px; font-weight: 700; font-size: 14px; }
+.sk-cell {
+  flex: 1; min-width: 0; margin: 3px; aspect-ratio: 1; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; font-size: 10px;
+}

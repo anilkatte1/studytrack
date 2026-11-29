@@ -1,0 +1,187 @@
+/* Subject page (SubjectScreen.kt), its sheets, and the flip clock (FlipClock.kt).
+   --tint: TrackIt's button tint, 15 % accent on the background (lerp(background, accent, 0.15)).
+   --soft: chip tint, 12 % accent on the card (soft(accent, card)). */
+
+.subj, .ss, .amb, .ts {
+  --tint: color-mix(in srgb, var(--accent) 15%, var(--bg));
+  --soft: color-mix(in srgb, var(--accent) 12%, var(--card));
+}
+.subj-body { padding: 0 16px; }
+
+/* ---- summary card: 15 dp padding, 10 dp bar, 59 dp chips ---- */
+.subj-summary { margin-top: 18px; padding: 15px; }
+.subj-target { font-size: 16px; }
+.subj-prog { display: flex; align-items: center; margin-top: 13px; }
+.subj-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--tint); overflow: hidden; }
+.subj-bar > div { height: 100%; border-radius: 5px; background: var(--accent); }
+.subj-prog > span { flex: none; width: 42px; text-align: right; color: var(--accent); font-size: 15px; }
+.subj-chips { display: flex; gap: 13px; margin-top: 18px; }
+.subj-chip {
+  flex: 1; min-width: 0; height: 59px; border-radius: 10px; padding: 0 11px;
+  display: flex; flex-direction: column; justify-content: center;
+  /* soft(accent, card) at 55 % alpha over the card */
+  background: color-mix(in srgb, var(--accent) 6.6%, var(--card));
+}
+.subj-chip span, .subj-chip b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subj-chip span { color: var(--accent); font-size: 11.5px; }
+.subj-chip b { font-size: 16px; font-weight: 400; margin-top: 3px; }
+
+/* ---- Mark as Done + schedule: 51 dp tall, 12 dp corners, 13 dp gap ---- */
+.subj-actions { display: flex; gap: 13px; margin-top: 19px; }
+.subj-done, .subj-sched {
+  height: 51px; border-radius: 12px; background: var(--tint); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.subj-done { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; }
+.subj-done span { padding-left: 8px; }
+.subj-sched { flex: none; width: 93px; }
+.subj-done:active, .subj-sched:active { filter: brightness(.96); }
+
+/* ---- timer card ---- */
+.subj-timer { margin: 17px 0 16px; padding: 15px; }
+.subj-timer-top { display: flex; align-items: center; height: 28px; }
+.subj-count { height: 28px; padding: 0 10px; border-radius: 8px; background: var(--soft); color: var(--accent); font-size: 15px; }
+.subj-ib { width: 40px; height: 40px; margin: -6px 0; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: var(--on-bg); }
+.subj-ib.on { color: var(--accent); }
+.subj-ib:active, .subj-play:active, .subj-side:active, .tr-tick:active, .tr-play:active, .amb-tile:active { filter: brightness(.94); }
+
+/* Gauge: 318 dp box; arc centre 169 dp down, 158 dp radius, 21 dp stroke; 64 dp button at 231 dp. */
+.subj-gauge { position: relative; height: 318px; margin-top: 15px; }
+.subj-gauge > svg { position: absolute; left: 50%; top: 0; margin-left: -169px; overflow: visible; pointer-events: none; }
+.subj-readout {
+  position: absolute; left: 0; right: 0; top: 100px; display: flex; flex-direction: column; align-items: center;
+  font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.subj-readout span { font-size: 15px; line-height: 24px; }
+.subj-readout b { font-size: 33px; font-weight: 400; line-height: 40px; margin: 10px 0; }
+.subj-play {
+  position: absolute; top: 231px; left: 50%; margin-left: -32px; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--tint); color: var(--on-bg); display: flex; align-items: center; justify-content: center;
+}
+.subj-side {
+  position: absolute; top: 244px; left: 50%; margin-left: -19px; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--tint); color: var(--on-bg); display: flex; align-items: center; justify-content: center;
+}
+.subj-side.left { transform: translateX(-70px); }
+.subj-side.right { transform: translateX(70px); }
+
+/* ---- syllabus tree (DashboardScreen.kt Items: 15 sp name, 8 dp bar, 32 dp buttons) ---- */
+.subj-tree { padding: 11px 15px; margin-bottom: 24px; }
+.tr-row { display: flex; align-items: center; padding: 10px 0; cursor: pointer; }
+.tr-name {
+  font-size: 15px; font-weight: 500; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.tr-prog { display: flex; align-items: center; margin-top: 6px; }
+.tr-prog .bar { flex: 1; }
+.tr-prog span { flex: none; width: 36px; margin-left: 7px; color: var(--muted); font-size: 11.5px; letter-spacing: .4px; line-height: 12px; white-space: nowrap; }
+.tr-tick, .tr-play { width: 32px; height: 32px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: var(--on-bg); }
+.tr-tick { margin-left: 15px; background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.tr-tick.on { background: var(--accent); color: #fff; }
+.tr-play { margin-left: 18px; border: 1px solid var(--accent); }
+.tr-kids { border-left: 3px solid var(--track); padding-left: 14px; }
+.tr-add {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 40px; margin: 10px 0 6px;
+  border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); font-size: 15px; font-weight: 600;
+}
+.tr-add-row { display: flex; align-items: center; padding: 6px 0; }
+.tr-add-input {
+  flex: 1; min-width: 0; height: 56px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--muted);
+  background: transparent; font-size: 16px; outline: none; border-radius: 4px 4px 0 0;
+}
+.tr-add-input:focus { border-bottom: 2px solid var(--accent); }
+.tr-round { width: 42px; height: 42px; margin-left: 8px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; }
+.tr-round.ok { background: var(--accent); }
+.tr-round.no { background: #E53935; }
+
+/* ---- Today's sessions sheet ---- */
+.ss { padding: 0 16px; }
+.ss-title { text-align: center; font-size: 20px; padding-bottom: 12px; }
+.ss-empty { text-align: center; padding: 24px; }
+.ss-row { display: flex; align-items: center; padding: 8px 4px 8px 14px; margin-bottom: 8px; min-height: 72px; }
+.ss-time { font-size: 16px; }
+.ss-sub { font-size: 13px; }
+.ss-len { color: var(--accent); font-size: 17px; font-weight: 600; }
+.ss-add { width: 100%; height: 52px; margin: 12px 0; border-radius: 26px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 500; }
+
+/* ---- Add study session dialog (Material outlined buttons over native pickers) ---- */
+.ms { display: flex; flex-direction: column; gap: 10px; }
+.ms-times { display: flex; gap: 10px; flex-wrap: wrap; }
+.ms-btn {
+  position: relative; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 24px; border-radius: 20px; border: 1px solid var(--outline); overflow: hidden;
+  color: var(--primary); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.ms-btn:active { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.ms-btn input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+  opacity: 0; cursor: pointer; font-size: 16px; -webkit-appearance: none; appearance: none;
+}
+
+/* ---- Ambient Sound sheet: no handle, 96 dp square tiles 5 dp apart, four to a row ---- */
+.amb { display: flex; flex-direction: column; align-items: center; padding: 36px 0 56px; }
+.amb-title { font-size: 16px; font-weight: 500; margin-bottom: 27px; }
+.amb-grid { --tile: min(96px, calc((100vw - 47px) / 4)); display: grid; grid-template-columns: repeat(4, var(--tile)); column-gap: 5px; row-gap: 7px; }
+.amb-tile { width: var(--tile); height: var(--tile); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--on-bg); }
+.amb-tile span { font-size: 15px; margin-top: 6px; }
+.amb-tile.on { background: var(--accent); color: #fff; }
+
+/* ---- timer Settings sheet: 62 dp switch cards 8 dp apart, 76 dp steppers ---- */
+.ts { padding: 0 16px 70px; }
+.ts-title { text-align: center; font-size: 16px; padding-bottom: 26px; }
+.ts-card {
+  display: flex; align-items: center; height: 62px; margin-bottom: 8px; padding: 0 20px 0 18px;
+  border-radius: 12px; background: var(--card); border: 1px solid var(--outline);
+}
+.ts-t { font-size: 14.5px; }
+.ts-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ts-card.off .ts-t, .ts-label.off, .ts-step.off span { color: var(--muted); }
+.ts-label { font-size: 14.5px; padding: 22px 0 12px 12px; }
+.ts-step {
+  display: flex; align-items: center; height: 76px; padding: 0 16px;
+  border-radius: 16px; background: var(--card); border: 1px solid var(--outline);
+}
+.ts-step span { flex: 1; text-align: center; font-size: 22px; }
+.ts-round { width: 48px; height: 48px; border-radius: 50%; flex: none; background: var(--accent); color: #fff; font-size: 24px; line-height: 1; }
+.ts-round:disabled { opacity: 1; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.ts-round:not(:disabled):active { filter: brightness(.9); }
+
+/* ---- flip clock: card 789 x 176 dp, tiles 108 x 148, 5 dp pair gap, 45 dp colons; scaled by --k ---- */
+.flip-layer { animation: fade .18s ease-out; }
+.fc {
+  flex: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); cursor: pointer;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.fc-col { display: flex; flex-direction: column; align-items: center; transform: translateY(-10px); max-width: 100%; }
+.fc-title { color: var(--accent); font-size: 20px; margin-bottom: 30px; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-card {
+  display: flex; align-items: center; border-radius: 8px; background: var(--card);
+  padding: calc(14px * var(--k)) calc(17px * var(--k));
+}
+.fc-gap { flex: none; width: calc(5px * var(--k)); }
+.fc-colon { flex: none; width: calc(45px * var(--k)); display: flex; flex-direction: column; align-items: center; gap: calc(36px * var(--k)); }
+.fc-colon i { width: calc(16px * var(--k)); height: calc(16px * var(--k)); border-radius: 50%; background: var(--accent); }
+.fc-tile { position: relative; flex: none; width: calc(108px * var(--k)); height: calc(148px * var(--k)); }
+/* Outline and the thin hinge line */
+.fc-tile::after { content: ''; position: absolute; inset: 0; border: 1px solid #1A1A1A; border-radius: 4px; pointer-events: none; z-index: 3; }
+.fc-anim { position: absolute; inset: 0; perspective: calc(900px * var(--k)); }
+.fc-half, .fc-flap { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; background: var(--accent); }
+.fc-top, .fc-flap-top { top: 0; border-radius: 4px 4px 0 0; }
+.fc-bot, .fc-flap-bot { top: 50%; border-radius: 0 0 4px 4px; }
+.fc-half span, .fc-flap span {
+  position: absolute; left: 0; width: 100%; height: 200%; display: flex; align-items: center; justify-content: center;
+  color: #FDFDF5; font-size: calc(132px * var(--k)); font-weight: 700; line-height: 1;
+  transform: translateY(calc(-6px * var(--k)));
+}
+.fc-top span, .fc-flap-top span { top: 0; }
+.fc-bot span, .fc-flap-bot span { top: -100%; }
+.fc-hinge { position: absolute; left: 0; right: 0; top: 50%; height: .7px; margin-top: -.35px; background: #1A1A1A; z-index: 2; }
+/* Falling flap: old top half folding down to 90°; rising flap: new bottom half coming down flat. */
+.fc-flap { display: none; z-index: 1; box-shadow: inset 0 0 0 1px #1A1A1A; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.fc-flap-top { transform-origin: 50% 100%; }
+.fc-flap-bot { transform-origin: 50% 0; transform: rotateX(90deg); }
+.fc-anim.flip .fc-flap { display: block; }
+.fc-anim.flip .fc-flap-top { animation: fc-fall 220ms cubic-bezier(.4, 0, 1, 1) both; }    /* FastOutLinearIn */
+.fc-anim.flip .fc-flap-bot { animation: fc-rise 260ms cubic-bezier(0, 0, .2, 1) 220ms both; } /* LinearOutSlowIn */
+@keyframes fc-fall { from { transform: rotateX(0deg); } to { transform: rotateX(-90deg); } }
+@keyframes fc-rise { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }

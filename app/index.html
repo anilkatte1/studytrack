@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>StudyTrack</title>
+<meta name="description" content="StudyTrack — track every hour you study. Subjects, timer, schedule, notes, flashcards and stats, backed up to your Google Drive.">
+<meta name="theme-color" content="#F6F6F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StudyTrack">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter_regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/subject.css">
+<link rel="stylesheet" href="css/schedule.css">
+<link rel="stylesheet" href="css/stats.css">
+<link rel="stylesheet" href="css/notes.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/settings.css">
+<script>
+  // Set the theme before first paint (no flash of the wrong colours).
+  try {
+    const t = JSON.parse(localStorage.getItem('studytrack.data.v1') || '{}').settings?.theme ?? 0;
+    const dark = t === 2 || (t === 0 && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch (e) {}
+</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>StudyTrack needs JavaScript.</noscript>
+</body>
+</html>

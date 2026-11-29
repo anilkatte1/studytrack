@@ -1,0 +1,74 @@
+/* Settings page (SettingsScreen.kt) and the import dialogs (ImportDialog.kt). 1 dp = 1 px, sp = px. */
+
+.settings { padding: 0 16px 16px; }
+
+/* TrackIt: 48 dp back target at the top-left corner. */
+.set-back {
+  width: 48px; height: 48px; margin: 8px 0 0 -12px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.set-back:active { background: color-mix(in srgb, var(--on-bg) 8%, transparent); }
+
+/* Logo row: 71 dp rounded square + 34 sp title. */
+.set-logo { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 24px 0; }
+.set-logo-box { width: 71px; height: 71px; border-radius: 16px; background: var(--primary); overflow: hidden; flex: none; }
+.set-logo-box svg { display: block; }
+.set-logo > span { font-size: 34px; font-weight: 700; }
+
+/* Plan card: a 65 dp row, gold "Complete", muted FREE. */
+.set-plan { display: flex; align-items: center; height: 65px; padding: 0 20px 0 24px; margin: 18px 0 16px; gap: 21px; }
+.set-plan-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.set-plan-name b { font-weight: 500; }
+.set-plan-free { font-size: 13px; color: var(--muted); letter-spacing: .5px; }
+
+.settings .row-item > .grow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+/* Group header: muted icon, 19 sp label. */
+.set-header { display: flex; align-items: center; gap: 24px; padding: 18px 20px; font-size: 19px; }
+.set-header .ic { color: var(--muted); }
+
+/* Toggle row: 17 sp label + switch, the whole row taps. */
+.set-toggle { display: flex; align-items: center; padding: 12px 24px; font-size: 17px; cursor: pointer; }
+
+/* General Settings hero. */
+.set-hero { display: flex; flex-direction: column; align-items: center; padding: 32px 0; }
+.set-hero .ic { color: var(--primary); }
+.set-hero h1 { font-size: 32px; font-weight: 700; }
+
+.set-title { font-size: 30px; font-weight: 700; padding: 16px 0; }
+.set-sub { padding: 20px 0 8px 8px; font-size: 16px; }
+.set-note { padding: 8px; font-size: 13px; line-height: 1.4; }
+.set-footer { padding: 20px 0; font-size: 13px; text-align: center; }
+
+/* Rearrange rows. */
+.set-move { display: flex; align-items: center; padding: 6px 8px 6px 20px; font-size: 17px; }
+.set-move.bold { font-weight: 600; }
+.set-move .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Google Drive card. */
+.g-head { display: flex; align-items: center; gap: 16px; padding: 18px 16px 14px 24px; }
+.g-avatar { color: var(--primary); display: flex; }
+.g-who { font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-line { font-size: 13px; margin-top: 2px; }
+.g-error { color: #E0533F; font-size: 13px; padding: 0 16px 12px 24px; line-height: 1.4; }
+.g-config { font-size: 13px; padding: 0 16px 12px 24px; line-height: 1.4; }
+.g-spin {
+  width: 22px; height: 22px; flex: none; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--primary) 20%, transparent); border-top-color: var(--primary);
+  animation: set-spin .9s linear infinite;
+}
+.g-spin.big { width: 40px; height: 40px; border-width: 4px; }
+@keyframes set-spin { to { transform: rotate(360deg); } }
+
+/* Theme sheet ("Options"). */
+.theme-title { text-align: center; font-size: 20px; padding-bottom: 16px; margin-top: -2px; }
+.theme-list { display: flex; flex-direction: column; gap: 10px; padding: 8px 16px; }
+.theme-opt { display: flex; align-items: center; gap: 20px; width: 100%; text-align: left; font-size: 18px; font-weight: 400; }
+.theme-opt.on { font-weight: 700; }
+.theme-opt:active { background: color-mix(in srgb, var(--on-bg) 6%, var(--card)); }
+
+/* Import dialogs. */
+.imp-reading { display: flex; justify-content: center; padding: 8px 0; }
+.imp-body { display: flex; flex-direction: column; gap: 6px; }
+.imp-body b { font-weight: 600; }
+.imp-body .imp-gap { margin-top: 8px; }
